@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steadi 30-Day Follow-Up</title>
+  <meta name="description" content="An anonymous 30-day follow-up survey for early Steadi testers.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/steadi-primary-wordmark-full-color-rgb.svg">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/postsurvey.css">
+</head>
+<body class="ps-body">
+
+  <header class="ps-header">
+    <img class="ps-header__logo" src="../assets/logos/steadi-primary-wordmark-full-color-rgb.svg" alt="Steadi" width="96" height="23">
+  </header>
+
+  <main class="ps-main" id="ps-main">
+
+    <!-- Progress indicator -->
+    <div class="ps-progress" id="ps-progress" hidden>
+      <div class="ps-progress__track">
+        <div class="ps-progress__fill" id="ps-progress-fill"></div>
+      </div>
+      <p class="ps-progress__label" id="ps-progress-label"></p>
+    </div>
+
+    <div class="ps-card" id="ps-card">
+
+      <!-- ============ WELCOME ============ -->
+      <section class="ps-step is-active" data-step="welcome" data-type="none" aria-labelledby="ps-welcome-title">
+        <div class="ps-welcome">
+          <div class="ps-welcome__media">
+            <img src="../assets/product/steadi-menopause-metabolic-complex.png" alt="Steadi Menopause Metabolic Complex bottle" width="476" height="900" loading="eager">
+          </div>
+          <div class="ps-welcome__body">
+            <h1 class="ps-title" id="ps-welcome-title" tabindex="-1">Steadi 30-Day Follow-Up</h1>
+            <p>Thanks for being one of our early Steadi testers.</p>
+            <p>This survey is anonymous. We do not ask for your name or email, and your survey responses are stored without personal identifiers.</p>
+            <p>One favor before you start: please don't protect our feelings. The most helpful feedback is honest feedback. Answer as if Steadi were made by a company you had no connection to. If it didn't work, wasn't worth the money, or something bothered you, we genuinely want to know.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCREENING QUESTION (Q0) ============ -->
+      <section class="ps-step" data-step="q0" data-type="single" data-field="q0_product_usage" aria-labelledby="ps-q0-title" hidden>
+        <p class="ps-eyebrow">Getting started</p>
+        <h2 class="ps-question" id="ps-q0-title" tabindex="-1">How much of your Steadi product did you take?</h2>
+        <fieldset class="ps-options">
+          <legend class="sr-only">How much of your Steadi product did you take?</legend>
+          <label class="ps-option"><input type="radio" name="q0_product_usage" value="did_not_take"><span class="ps-option__text">I didn't take any</span></label>
+          <label class="ps-option"><input type="radio" name="q0_product_usage" value="few_capsules"><span class="ps-option__text">Only a few capsules</span></label>
+          <label class="ps-option"><input type="radio" name="q0_product_usage" value="few_to_half"><span class="ps-option__text">A few capsules to half the bottle</span></label>
+          <label class="ps-option"><input type="radio" name="q0_product_usage" value="more_than_half"><span class="ps-option__text">More than half the bottle</span></label>
+          <label class="ps-option"><input type="radio" name="q0_product_usage" value="finished_bottle"><span class="ps-option__text">I finished my first bottle completely</span></label>
+        </fieldset>
+      </section>
+
+      <!-- ============ QUESTION 1 ============ -->
+      <section class="ps-step" data-step="q1" data-type="single" data-field="q1_menopause_stage" aria-labelledby="ps-q1-title" hidden>
+        <p class="ps-eyebrow">Question 1 of 10</p>
+        <h2 class="ps-question" id="ps-q1-title" tabindex="-1">Where are you currently in your menopause journey?</h2>
+        <fieldset class="ps-options">
+          <legend class="sr-only">Where are you currently in your menopause journey?</legend>
+          <label class="ps-option"><input type="radio" name="q1_menopause_stage" value="perimenopause"><span class="ps-option__text">Perimenopause</span></label>
+          <label class="ps-option"><input type="radio" name="q1_menopause_stage" value="menopause_postmenopause"><span class="ps-option__text">Menopause / postmenopause</span></label>
+          <label class="ps-option"><input type="radio" name="q1_menopause_stage" value="surgical_menopause"><span class="ps-option__text">Surgical menopause</span></label>
+          <label class="ps-option"><input type="radio" name="q1_menopause_stage" value="not_sure"><span class="ps-option__text">I'm not sure</span></label>
+          <label class="ps-option"><input type="radio" name="q1_menopause_stage" value="other"><span class="ps-option__text">Other</span></label>
+        </fieldset>
+      </section>
+
+      <!-- ============ QUESTION 2 ============ -->
+      <section class="ps-step" data-step="q2" data-type="single" data-field="q2_overall_satisfaction" aria-labelledby="ps-q2-title" hidden>
+        <p class="ps-eyebrow">Question 2 of 10</p>
+        <h2 class="ps-question" id="ps-q2-title" tabindex="-1">After about 30 days, how satisfied are you overall with Steadi?</h2>
+        <fieldset class="ps-options">
+          <legend class="sr-only">After about 30 days, how satisfied are you overall with Steadi?</legend>
+          <label class="ps-option"><input type="radio" name="q2_overall_satisfaction" value="very_dissatisfied"><span class="ps-option__text">Very dissatisfied</span></label>
+          <label class="ps-option"><input type="radio" name="q2_overall_satisfaction" value="dissatisfied"><span class="ps-option__text">Dissatisfied</span></label>
+          <label class="ps-option"><input type="radio" name="q2_overall_satisfaction" value="neutral"><span class="ps-option__text">Neutral</span></label>
+          <label class="ps-option"><input type="radio" name="q2_overall_satisfaction" value="satisfied"><span class="ps-option__text">Satisfied</span></label>
+          <label class="ps-option"><input type="radio" name="q2_overall_satisfaction" value="very_satisfied"><span class="ps-option__text">Very satisfied</span></label>
+        </fieldset>
+      </section>
+
+      <!-- ============ QUESTION 3 (matrix) ============ -->
+      <section class="ps-step" data-step="q3" data-type="matrix" aria-labelledby="ps-q3-title" hidden>
+        <p class="ps-eyebrow">Question 3 of 10</p>
+        <h2 class="ps-question" id="ps-q3-title" tabindex="-1">Compared with before you started Steadi, how have the following changed?</h2>
+
+        <div class="ps-scale-key">
+          <p class="ps-scale-key__title">Scale</p>
+          <ul class="ps-scale-key__list">
+            <li><b>&minus;2</b> noticeably worse</li>
+            <li><b>&minus;1</b> slightly worse</li>
+            <li><b>0</b> no difference</li>
+            <li><b>+1</b> slightly better</li>
+            <li><b>+2</b> noticeably better</li>
+            <li><b>N/A</b> not applicable</li>
+          </ul>
+        </div>
+
+        <p class="ps-matrix-count" id="ps-q3-count" aria-live="polite">0 of 6 answered</p>
+
+        <div class="ps-matrix" id="ps-q3-matrix"></div>
+      </section>
+
+      <!-- ============ QUESTION 4 ============ -->
+      <section class="ps-step" data-step="q4" data-type="single" data-field="q4_most_meaningful_improvement" aria-labelledby="ps-q4-title" hidden>
+        <p class="ps-eyebrow">Question 4 of 10</p>
+        <h2 class="ps-question" id="ps-q4-title" tabindex="-1">Of everything Steadi may have affected, what was the single most meaningful improvement for you?</h2>
+        <fieldset class="ps-options">
+          <legend class="sr-only">Of everything Steadi may have affected, what was the single most meaningful improvement for you?</legend>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="appetite_cravings"><span class="ps-option__text">Appetite / cravings</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="weight_management"><span class="ps-option__text">Weight / weight management</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="hot_flashes_night_sweats"><span class="ps-option__text">Hot flashes / night sweats</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="mood"><span class="ps-option__text">Mood</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="brain_fog_mental_clarity"><span class="ps-option__text">Brain fog / mental clarity</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="sleep"><span class="ps-option__text">Sleep</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="something_else"><span class="ps-option__text">Something else</span></label>
+          <label class="ps-option"><input type="radio" name="q4_most_meaningful_improvement" value="no_meaningful_improvement"><span class="ps-option__text">I didn't notice a meaningful improvement</span></label>
+        </fieldset>
+      </section>
+
+      <!-- ============ QUESTION 5 ============ -->
+      <section class="ps-step" data-step="q5" data-type="text" data-field="q5_biggest_change" aria-labelledby="ps-q5-title" hidden>
+        <p class="ps-eyebrow">Question 5 of 10</p>
+        <h2 class="ps-question" id="ps-q5-title" tabindex="-1"><label for="q5_biggest_change">In your own words, what is the biggest change you noticed while taking Steadi?</label></h2>
+        <textarea class="ps-textarea" id="q5_biggest_change" name="q5_biggest_change" rows="5" enterkeyhint="enter"></textarea>
+      </section>
+
+      <!-- ============ QUESTION 6 ============ -->
+      <section class="ps-step" data-step="q6" data-type="single" data-field="q6_repurchase_likelihood" aria-labelledby="ps-q6-title" hidden>
+        <p class="ps-eyebrow">Question 6 of 10</p>
+        <h2 class="ps-question" id="ps-q6-title" tabindex="-1">Imagine Steadi was made by a company you had no personal connection to, and you had to pay the normal retail price. How likely would you be to buy another bottle?</h2>
+        <fieldset class="ps-options">
+          <legend class="sr-only">How likely would you be to buy another bottle?</legend>
+          <label class="ps-option"><input type="radio" name="q6_repurchase_likelihood" value="definitely_would_not"><span class="ps-option__text">Definitely would not</span></label>
+          <label class="ps-option"><input type="radio" name="q6_repurchase_likelihood" value="probably_would_not"><span class="ps-option__text">Probably would not</span></label>
+          <label class="ps-option"><input type="radio" name="q6_repurchase_likelihood" value="not_sure"><span class="ps-option__text">Not sure</span></label>
+          <label class="ps-option"><input type="radio" name="q6_repurchase_likelihood" value="probably_would"><span class="ps-option__text">Probably would</span></label>
+          <label class="ps-option"><input type="radio" name="q6_repurchase_likelihood" value="definitely_would"><span class="ps-option__text">Definitely would</span></label>
+        </fieldset>
+      </section>
+
+      <!-- ============ QUESTION 7 ============ -->
+      <section class="ps-step" data-step="q7" data-type="text" data-field="q7_repurchase_reason" aria-labelledby="ps-q7-title" hidden>
+        <p class="ps-eyebrow">Question 7 of 10</p>
+        <h2 class="ps-question" id="ps-q7-title" tabindex="-1"><label for="q7_repurchase_reason">What is the main reason for your answer above?</label></h2>
+        <textarea class="ps-textarea" id="q7_repurchase_reason" name="q7_repurchase_reason" rows="5" enterkeyhint="enter"></textarea>
+      </section>
+
+      <!-- ============ QUESTION 8 ============ -->
+      <section class="ps-step" data-step="q8" data-type="text" data-field="q8_friend_description" aria-labelledby="ps-q8-title" hidden>
+        <p class="ps-eyebrow">Question 8 of 10</p>
+        <h2 class="ps-question" id="ps-q8-title" tabindex="-1"><label for="q8_friend_description">If a friend asked you, &ldquo;What did Steadi actually do for you?&rdquo;, what would you tell her?</label></h2>
+        <textarea class="ps-textarea" id="q8_friend_description" name="q8_friend_description" rows="5" enterkeyhint="enter"></textarea>
+      </section>
+
+      <!-- ============ QUESTION 9 ============ -->
+      <section class="ps-step" data-step="q9" data-type="text" data-field="q9_negative_feedback" aria-labelledby="ps-q9-title" hidden>
+        <p class="ps-eyebrow">Question 9 of 10</p>
+        <h2 class="ps-question" id="ps-q9-title" tabindex="-1"><label for="q9_negative_feedback">Was there anything you didn't like, noticed negatively, or would change about Steadi?</label></h2>
+        <p class="ps-support">This could include side effects, how you felt, capsule count, packaging, or simply not noticing enough benefit.</p>
+        <textarea class="ps-textarea" id="q9_negative_feedback" name="q9_negative_feedback" rows="5" enterkeyhint="enter"></textarea>
+      </section>
+
+      <!-- ============ QUESTION 10 ============ -->
+      <section class="ps-step" data-step="q10" data-type="text" data-field="q10_one_thing_known_for" aria-labelledby="ps-q10-title" hidden>
+        <p class="ps-eyebrow">Question 10 of 10</p>
+        <h2 class="ps-question" id="ps-q10-title" tabindex="-1"><label for="q10_one_thing_known_for">Based only on your own experience, if Steadi became known for one thing, what do you think that should be?</label></h2>
+        <textarea class="ps-textarea" id="q10_one_thing_known_for" name="q10_one_thing_known_for" rows="5" enterkeyhint="enter"></textarea>
+      </section>
+
+      <!-- ============ THANK YOU ============ -->
+      <section class="ps-step ps-step--thanks" data-step="thanks" data-type="none" aria-labelledby="ps-thanks-title" hidden>
+        <img class="ps-thanks__bottle" src="../assets/product/steadi-menopause-metabolic-complex.png" alt="" width="476" height="900" loading="lazy">
+        <h2 class="ps-title" id="ps-thanks-title" tabindex="-1">Thank you.</h2>
+        <p>This is genuinely helpful as we decide where to take Steadi next.</p>
+      </section>
+
+      <!-- ============ CONTROLS ============ -->
+      <div class="ps-error" id="ps-error" role="alert" hidden></div>
+
+      <div class="ps-actions" id="ps-actions">
+        <button type="button" class="btn ps-btn ps-btn--back" id="ps-back" hidden>Back</button>
+        <button type="button" class="btn btn--primary ps-btn ps-btn--next" id="ps-next">Start Survey</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/postsurvey.js"></script>
+</body>
+</html>
