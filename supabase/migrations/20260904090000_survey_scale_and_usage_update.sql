@@ -151,11 +151,15 @@ alter table public.steadi_post_survey_responses
 -- ------------------------------------------------------------
 -- 4. Completion rule.
 --
---    completed_full_survey = false  -> Q1-Q10 are all null
---                                      (the "I didn't take any" branch)
---    completed_full_survey = true   -> every Q1-Q10 answer is present,
---                                      and no open-text answer is blank
---                                      or whitespace only
+--    completed_full_survey = false  -> q0_product_usage is exactly
+--                                      'did_not_take', and Q1-Q10 are
+--                                      all null
+--    completed_full_survey = true   -> q0_product_usage is any of the
+--                                      five answers that continue into
+--                                      the survey, every Q1-Q10 answer
+--                                      is present, and no open-text
+--                                      answer is blank or whitespace
+--                                      only
 -- ------------------------------------------------------------
 
 alter table public.steadi_post_survey_responses
@@ -165,7 +169,14 @@ alter table public.steadi_post_survey_responses
   add constraint valid_survey_completion check (
     case
       when completed_full_survey then
-        q1_menopause_stage is not null
+        q0_product_usage in (
+          'few_capsules',
+          'few_to_half',
+          'more_than_half',
+          'finished_bottle',
+          'second_bottle_or_more'
+        )
+        and q1_menopause_stage is not null
         and q2_overall_satisfaction is not null
         and q3_appetite_cravings is not null
         and q3_weight_management is not null
@@ -181,7 +192,8 @@ alter table public.steadi_post_survey_responses
         and coalesce(btrim(q9_negative_feedback), '') <> ''
         and coalesce(btrim(q10_one_thing_known_for), '') <> ''
       else
-        q1_menopause_stage is null
+        q0_product_usage = 'did_not_take'
+        and q1_menopause_stage is null
         and q2_overall_satisfaction is null
         and q3_appetite_cravings is null
         and q3_weight_management is null
