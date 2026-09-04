@@ -48,6 +48,7 @@
 
   var Q3_NOT_APPLICABLE = 'not_applicable';
   var Q3_UNANSWERED_TEXT = 'Not answered yet';
+  var Q3_SELECTED_PREFIX = 'Selected: ';
 
   /* Current answer per area: a code string, or null while unanswered.
      Deliberately starts empty — no area is given a default position. */
@@ -147,7 +148,7 @@
     var ends = document.createElement('div');
     ends.className = 'ps-slider__ends';
     ends.setAttribute('aria-hidden', 'true');
-    ['Worse', 'No difference', 'Better'].forEach(function (text) {
+    ['Much worse', 'No difference', 'Much better'].forEach(function (text) {
       var span = document.createElement('span');
       span.textContent = text;
       ends.appendChild(span);
@@ -231,10 +232,10 @@
     if (onScale) {
       range.value = String(onScale.offset);
       range.setAttribute('aria-valuetext', onScale.label);
-      readout.textContent = onScale.label;
+      readout.textContent = Q3_SELECTED_PREFIX + onScale.label;
     } else if (answer === Q3_NOT_APPLICABLE) {
       range.setAttribute('aria-valuetext', 'Not applicable');
-      readout.textContent = 'Not applicable';
+      readout.textContent = Q3_SELECTED_PREFIX + 'Not applicable';
     } else {
       range.setAttribute('aria-valuetext', Q3_UNANSWERED_TEXT);
       readout.textContent = Q3_UNANSWERED_TEXT;
