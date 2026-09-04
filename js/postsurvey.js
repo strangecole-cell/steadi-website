@@ -176,7 +176,7 @@
     naLabel.appendChild(naText);
     fieldset.appendChild(naLabel);
 
-    /* Moving the slider answers the area and clears N/A. */
+    /* Using the slider answers the area and clears N/A. */
     function takeSliderValue() {
       var point = scaleByOffset(parseInt(range.value, 10));
       if (!point) return;
@@ -188,6 +188,22 @@
 
     range.addEventListener('input', takeSliderValue);
     range.addEventListener('change', takeSliderValue);
+
+    /* A tap or click on the position the slider already sits on changes
+       no value, so it fires neither input nor change. Without this, the
+       center point — where an unanswered slider starts — would be the
+       one answer a respondent could not choose in a single tap, which
+       would quietly bias people away from "No difference". Registering
+       on pointer release makes all seven positions equally reachable.
+       Enter or Space does the same for keyboard users. */
+    range.addEventListener('pointerup', takeSliderValue);
+
+    range.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        takeSliderValue();
+      }
+    });
 
     /* Choosing N/A answers the area and clears any slider selection. */
     naInput.addEventListener('change', function () {

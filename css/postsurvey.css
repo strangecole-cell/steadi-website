@@ -297,6 +297,9 @@ html {
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
+  /* Vertical swipes scroll the page instead of dragging the thumb, so
+     scrolling past a slider cannot leave an answer behind it. */
+  touch-action: pan-y;
 }
 
 .ps-slider__input:focus {
