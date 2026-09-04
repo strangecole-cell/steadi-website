@@ -32,14 +32,26 @@
     { field: 'q3_sleep', label: 'Sleep' }
   ];
 
-  var Q3_CHOICES = [
-    { value: 'noticeably_worse', display: '−2', label: 'Noticeably worse' },
-    { value: 'slightly_worse', display: '−1', label: 'Slightly worse' },
-    { value: 'no_difference', display: '0', label: 'No difference' },
-    { value: 'slightly_better', display: '+1', label: 'Slightly better' },
-    { value: 'noticeably_better', display: '+2', label: 'Noticeably better' },
-    { value: 'not_applicable', display: 'N/A', label: 'Not applicable' }
+  /* The seven discrete slider positions, in slider order. The numeric
+     offsets (-3 to +3) drive the slider mechanics only; the descriptive
+     code is what gets stored. "Not applicable" is deliberately not a
+     point on the scale — it is a separate control per area. */
+  var Q3_SCALE = [
+    { offset: -3, value: 'much_worse', label: 'Much worse' },
+    { offset: -2, value: 'moderately_worse', label: 'Moderately worse' },
+    { offset: -1, value: 'slightly_worse', label: 'Slightly worse' },
+    { offset: 0, value: 'no_difference', label: 'No difference' },
+    { offset: 1, value: 'slightly_better', label: 'Slightly better' },
+    { offset: 2, value: 'moderately_better', label: 'Moderately better' },
+    { offset: 3, value: 'much_better', label: 'Much better' }
   ];
+
+  var Q3_NOT_APPLICABLE = 'not_applicable';
+  var Q3_UNANSWERED_TEXT = 'Not answered yet';
+
+  /* Current answer per area: a code string, or null while unanswered.
+     Deliberately starts empty — no area is given a default position. */
+  var q3Answers = {};
 
   /* Every column the table expects, in a stable order. */
   var ANSWER_FIELDS = [
@@ -84,23 +96,159 @@
 
   /* ---------- Build Question 3 ---------- */
 
-  function buildMatrix() {
-    var html = '';
-    Q3_AREAS.forEach(function (area) {
-      html += '<fieldset class="ps-area" data-area="' + area.field + '">';
-      html += '<legend class="ps-area__legend">' + area.label + '</legend>';
-      html += '<div class="ps-area__grid">';
-      Q3_CHOICES.forEach(function (choice) {
-        var id = area.field + '__' + choice.value;
-        html += '<label class="ps-pill" for="' + id + '">';
-        html += '<input type="radio" id="' + id + '" name="' + area.field + '" value="' + choice.value + '">';
-        html += '<span class="ps-pill__value" aria-hidden="true">' + choice.display + '</span>';
-        html += '<span class="ps-pill__label">' + choice.label + '</span>';
-        html += '</label>';
-      });
-      html += '</div></fieldset>';
+  function scaleByOffset(offset) {
+    for (var i = 0; i < Q3_SCALE.length; i++) {
+      if (Q3_SCALE[i].offset === offset) return Q3_SCALE[i];
+    }
+    return null;
+  }
+
+  function buildArea(area) {
+    var fieldset = document.createElement('fieldset');
+    fieldset.className = 'ps-area';
+    fieldset.setAttribute('data-area', area.field);
+
+    var legend = document.createElement('legend');
+    legend.className = 'ps-area__legend';
+    legend.textContent = area.label;
+    fieldset.appendChild(legend);
+
+    var slider = document.createElement('div');
+    slider.className = 'ps-slider';
+
+    var track = document.createElement('div');
+    track.className = 'ps-slider__track';
+    track.setAttribute('aria-hidden', 'true');
+    slider.appendChild(track);
+
+    var ticks = document.createElement('div');
+    ticks.className = 'ps-slider__ticks';
+    ticks.setAttribute('aria-hidden', 'true');
+    Q3_SCALE.forEach(function (point) {
+      var tick = document.createElement('span');
+      tick.className = 'ps-slider__tick';
+      if (point.offset === 0) tick.classList.add('ps-slider__tick--center');
+      ticks.appendChild(tick);
     });
-    matrixWrap.innerHTML = html;
+    slider.appendChild(ticks);
+
+    var range = document.createElement('input');
+    range.type = 'range';
+    range.className = 'ps-slider__input';
+    range.id = area.field + '__range';
+    range.min = '-3';
+    range.max = '3';
+    range.step = '1';
+    range.value = '0';
+    range.setAttribute('aria-label', area.label + ', compared with before you started Steadi');
+    range.setAttribute('aria-valuetext', Q3_UNANSWERED_TEXT);
+    slider.appendChild(range);
+
+    var ends = document.createElement('div');
+    ends.className = 'ps-slider__ends';
+    ends.setAttribute('aria-hidden', 'true');
+    ['Worse', 'No difference', 'Better'].forEach(function (text) {
+      var span = document.createElement('span');
+      span.textContent = text;
+      ends.appendChild(span);
+    });
+    slider.appendChild(ends);
+
+    fieldset.appendChild(slider);
+
+    var readout = document.createElement('p');
+    readout.className = 'ps-slider__readout';
+    readout.id = area.field + '__readout';
+    readout.setAttribute('aria-live', 'polite');
+    readout.textContent = Q3_UNANSWERED_TEXT;
+    fieldset.appendChild(readout);
+
+    var naLabel = document.createElement('label');
+    naLabel.className = 'ps-na';
+    var naInput = document.createElement('input');
+    naInput.type = 'checkbox';
+    naInput.id = area.field + '__na';
+    naInput.value = Q3_NOT_APPLICABLE;
+    var naText = document.createElement('span');
+    naText.textContent = 'N/A — not applicable to me';
+    naLabel.appendChild(naInput);
+    naLabel.appendChild(naText);
+    fieldset.appendChild(naLabel);
+
+    /* Moving the slider answers the area and clears N/A. */
+    function takeSliderValue() {
+      var point = scaleByOffset(parseInt(range.value, 10));
+      if (!point) return;
+      naInput.checked = false;
+      q3Answers[area.field] = point.value;
+      paintArea(area.field);
+      updateNextState();
+    }
+
+    range.addEventListener('input', takeSliderValue);
+    range.addEventListener('change', takeSliderValue);
+
+    /* Choosing N/A answers the area and clears any slider selection. */
+    naInput.addEventListener('change', function () {
+      if (naInput.checked) {
+        q3Answers[area.field] = Q3_NOT_APPLICABLE;
+        range.value = '0';
+      } else {
+        q3Answers[area.field] = null;
+        range.value = '0';
+      }
+      paintArea(area.field);
+      updateNextState();
+    });
+
+    return fieldset;
+  }
+
+  /* Reflects the stored answer for one area back into its controls. */
+  function paintArea(field) {
+    var fieldset = matrixWrap.querySelector('[data-area="' + field + '"]');
+    if (!fieldset) return;
+
+    var range = fieldset.querySelector('.ps-slider__input');
+    var readout = fieldset.querySelector('.ps-slider__readout');
+    var slider = fieldset.querySelector('.ps-slider');
+    var ticks = fieldset.querySelectorAll('.ps-slider__tick');
+    var answer = q3Answers[field] || null;
+
+    var onScale = null;
+    for (var i = 0; i < Q3_SCALE.length; i++) {
+      if (Q3_SCALE[i].value === answer) onScale = Q3_SCALE[i];
+    }
+
+    slider.classList.toggle('is-unset', !onScale);
+    slider.classList.toggle('is-na', answer === Q3_NOT_APPLICABLE);
+    fieldset.classList.toggle('is-answered', !!answer);
+
+    Array.prototype.forEach.call(ticks, function (tick, index) {
+      tick.classList.toggle('is-selected', !!onScale && Q3_SCALE[index].offset === onScale.offset);
+    });
+
+    if (onScale) {
+      range.value = String(onScale.offset);
+      range.setAttribute('aria-valuetext', onScale.label);
+      readout.textContent = onScale.label;
+    } else if (answer === Q3_NOT_APPLICABLE) {
+      range.setAttribute('aria-valuetext', 'Not applicable');
+      readout.textContent = 'Not applicable';
+    } else {
+      range.setAttribute('aria-valuetext', Q3_UNANSWERED_TEXT);
+      readout.textContent = Q3_UNANSWERED_TEXT;
+    }
+
+    matrixCount.textContent = answeredAreaCount() + ' of ' + Q3_AREAS.length + ' answered';
+  }
+
+  function buildMatrix() {
+    Q3_AREAS.forEach(function (area) {
+      q3Answers[area.field] = null;
+      matrixWrap.appendChild(buildArea(area));
+    });
+    Q3_AREAS.forEach(function (area) { paintArea(area.field); });
   }
 
   /* ---------- Helpers ---------- */
@@ -125,9 +273,17 @@
   function answeredAreaCount() {
     var count = 0;
     Q3_AREAS.forEach(function (area) {
-      if (selectedValue(area.field)) count++;
+      if (q3Answers[area.field]) count++;
     });
     return count;
+  }
+
+  /* One accessor for every answer, whichever control holds it. */
+  function answerFor(field) {
+    if (field.indexOf('q3_') === 0) return q3Answers[field] || null;
+    var el = card.querySelector('[name="' + field + '"]');
+    if (el && el.tagName === 'TEXTAREA') return textValue(field);
+    return selectedValue(field);
   }
 
   function isStepValid(el) {
@@ -274,16 +430,7 @@
     };
 
     ANSWER_FIELDS.forEach(function (field) {
-      if (!completedFullSurvey) {
-        payload[field] = null;
-        return;
-      }
-      var el = card.querySelector('[name="' + field + '"]');
-      if (el && el.tagName === 'TEXTAREA') {
-        payload[field] = textValue(field);
-      } else {
-        payload[field] = selectedValue(field);
-      }
+      payload[field] = completedFullSurvey ? answerFor(field) : null;
     });
 
     return payload;
@@ -375,14 +522,9 @@
       /* Selected-state fallback for browsers without :has(). */
       var group = card.querySelectorAll('input[name="' + target.name + '"]');
       Array.prototype.forEach.call(group, function (input) {
-        var wrapper = input.closest('.ps-option, .ps-pill');
+        var wrapper = input.closest('.ps-option');
         if (wrapper) wrapper.classList.toggle('is-selected', input.checked);
       });
-      var area = target.closest('.ps-area');
-      if (area) {
-        area.classList.add('is-answered');
-        matrixCount.textContent = answeredAreaCount() + ' of ' + Q3_AREAS.length + ' answered';
-      }
     }
     updateNextState();
   });

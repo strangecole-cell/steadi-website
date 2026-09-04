@@ -187,37 +187,16 @@ html {
   outline-offset: 2px;
 }
 
-/* ----- Question 3 matrix ----- */
+/* ----- Question 3: discrete 7-point sliders ----- */
 
-.ps-scale-key {
+.ps-scale-help {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(33, 33, 32, 0.7);
   background-color: var(--color-ivory);
   border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 16px;
-}
-
-.ps-scale-key__title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(33, 33, 32, 0.5);
-  margin-bottom: 8px;
-}
-
-.ps-scale-key__list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(33, 33, 32, 0.8);
-}
-
-.ps-scale-key__list b {
-  display: inline-block;
-  min-width: 26px;
-  font-weight: 700;
 }
 
 .ps-matrix-count {
@@ -235,69 +214,221 @@ html {
 .ps-area {
   border: 1.5px solid rgba(33, 33, 32, 0.12);
   border-radius: 14px;
-  padding: 12px;
+  padding: 16px 14px 14px;
 }
 
 .ps-area.is-answered {
-  border-color: rgba(136, 163, 91, 0.45);
+  border-color: rgba(136, 163, 91, 0.5);
 }
 
 .ps-area__legend {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   padding: 0;
 }
 
-.ps-area__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-}
+/* The slider. THUMB_SIZE is 28px, so the track, the ticks and the
+   native thumb all share a 14px inset and line up exactly. */
 
-.ps-pill {
+.ps-slider {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 12px;
-  border: 1.5px solid rgba(33, 33, 32, 0.15);
-  border-radius: 10px;
-  background-color: var(--color-white);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  padding: 18px 0 4px;
 }
 
-.ps-pill input[type="radio"] {
+.ps-slider__track {
   position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
+  top: 24px;
+  left: 14px;
+  right: 14px;
+  height: 8px;
+  border-radius: 4px;
+  background-image: linear-gradient(90deg, #C2CDDA 0%, #E7E4DB 50%, #A2B861 100%);
+}
+
+.ps-slider.is-unset .ps-slider__track,
+.ps-slider.is-na .ps-slider__track {
+  background-image: none;
+  background-color: rgba(33, 33, 32, 0.06);
+  box-shadow: inset 0 0 0 1.5px rgba(33, 33, 32, 0.18);
+}
+
+.ps-slider__ticks {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  padding: 0 14px;
+  display: flex;
+  justify-content: space-between;
   pointer-events: none;
 }
 
-.ps-pill__value {
-  flex: none;
-  min-width: 34px;
+.ps-slider__tick {
+  width: 10px;
+  height: 10px;
+  margin: -1px -5px 0;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 1.5px rgba(33, 33, 32, 0.22);
+}
+
+.ps-slider__tick--center {
+  box-shadow: 0 0 0 2px rgba(33, 33, 32, 0.45);
+}
+
+.ps-slider__tick.is-selected {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* The native input sits on top, transparent, and does the real work. */
+
+.ps-slider__input {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ps-slider__input:focus {
+  outline: none;
+}
+
+.ps-slider__input::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+  border: none;
+}
+
+.ps-slider__input::-moz-range-track {
+  height: 44px;
+  background: transparent;
+  border: none;
+}
+
+.ps-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 3px solid var(--color-garden-green);
+  box-shadow: 0 2px 6px rgba(33, 33, 32, 0.25);
+}
+
+.ps-slider__input::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 3px solid var(--color-garden-green);
+  box-shadow: 0 2px 6px rgba(33, 33, 32, 0.25);
+}
+
+/* No thumb until the respondent actually answers, so an unanswered
+   area can never look like a preselected "No difference". */
+
+.ps-slider.is-unset .ps-slider__input::-webkit-slider-thumb,
+.ps-slider.is-na .ps-slider__input::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.ps-slider.is-unset .ps-slider__input::-moz-range-thumb,
+.ps-slider.is-na .ps-slider__input::-moz-range-thumb {
+  opacity: 0;
+}
+
+.ps-slider__input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-deep-green);
+  outline-offset: 2px;
+}
+
+.ps-slider__input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-deep-green);
+  outline-offset: 2px;
+}
+
+.ps-slider.is-unset .ps-slider__input:focus-visible,
+.ps-slider.is-na .ps-slider__input:focus-visible {
+  outline: 2px solid var(--color-deep-green);
+  outline-offset: -6px;
+  border-radius: 8px;
+}
+
+.ps-slider__ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(33, 33, 32, 0.55);
+}
+
+.ps-slider__ends span:nth-child(2) {
   text-align: center;
-  font-size: 15px;
-  font-weight: 700;
+}
+
+.ps-slider__ends span:last-child {
+  text-align: right;
+}
+
+.ps-slider__readout {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--color-deep-green);
 }
 
-.ps-pill__label {
-  font-size: 15px;
-  line-height: 1.3;
+.ps-slider.is-unset:not(.is-na) ~ .ps-slider__readout {
+  font-weight: 400;
+  color: rgba(33, 33, 32, 0.5);
 }
 
-.ps-pill:has(input:checked) {
+.ps-slider.is-na ~ .ps-slider__readout {
+  color: rgba(33, 33, 32, 0.8);
+}
+
+/* N/A: present but visually secondary to the scale. */
+
+.ps-na {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px 12px 6px 10px;
+  border: 1.5px solid rgba(33, 33, 32, 0.15);
+  border-radius: 10px;
+  font-size: 14px;
+  color: rgba(33, 33, 32, 0.7);
+  cursor: pointer;
+}
+
+.ps-na input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-garden-green);
+}
+
+.ps-na:has(input:checked) {
   border-color: var(--color-garden-green);
   background-color: var(--color-soft-green);
+  color: var(--color-carbon);
 }
 
-.ps-pill:has(input:focus-visible) {
+.ps-na:has(input:focus-visible) {
   outline: 2px solid var(--color-deep-green);
   outline-offset: 2px;
 }
@@ -437,12 +568,8 @@ html {
    ============================================ */
 
 @media (min-width: 600px) {
-  .ps-area__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .ps-scale-key__list {
-    grid-template-columns: repeat(3, 1fr);
+  .ps-slider__ends {
+    font-size: 13px;
   }
 }
 
@@ -483,8 +610,8 @@ html {
     height: 260px;
   }
 
-  .ps-area__grid {
-    grid-template-columns: repeat(3, 1fr);
+  .ps-area {
+    padding: 18px 20px 16px;
   }
 
   .ps-btn--next {
@@ -498,7 +625,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .ps-progress__fill,
   .ps-option,
-  .ps-pill,
   .ps-btn {
     transition: none;
   }
@@ -507,8 +633,7 @@ html {
 /* Fallback for browsers without :has() — the radio dot still
    communicates selection, so nothing becomes unusable. */
 @supports not selector(:has(*)) {
-  .ps-option.is-selected,
-  .ps-pill.is-selected {
+  .ps-option.is-selected {
     border-color: var(--color-garden-green);
     background-color: var(--color-soft-green);
   }
