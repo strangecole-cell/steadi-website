@@ -1285,6 +1285,26 @@ ul, ol {
   font-weight: 300;
 }
 
+.founder-card > p + p {
+  margin-top: 1em;
+}
+
+/* Long-form founder letter: narrower centered card, readable line length */
+.founder-card--full {
+  width: 100%;
+  max-width: 780px;
+  justify-self: center;
+}
+
+.founder-card--full > .founder-card__question {
+  font-style: italic;
+  color: rgba(33, 33, 32, 0.8);
+}
+
+.founder-card--full > .founder-card__question + .founder-card__question {
+  margin-top: 0.25em;
+}
+
 /* ============================================
    FOOTER
    ============================================ */
