@@ -1,2 +1,6 @@
 User-agent: *
 Disallow: /carousels/
+Disallow: /admin/
+Disallow: /testerteam/
+
+Sitemap: https://letsgetsteadi.com/sitemap.xml
